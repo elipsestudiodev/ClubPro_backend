@@ -43,6 +43,8 @@ async function listLocalProducts() {
     id: String(p.id),
     name: p.name || "",
     sku: p.sku || "",
+    price: p.salePrice != null && Number(p.salePrice) > 0 ? Number(p.salePrice) : Number(p.regularPrice),
+    regularPrice: p.salePrice != null && Number(p.salePrice) > 0 ? Number(p.regularPrice) : null,
     fishbowl: p.fishbowlPartNumber || "",
     brand: p.brand?.name || "",
     model: p.model?.name || "",
